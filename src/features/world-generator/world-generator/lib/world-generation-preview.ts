@@ -52,6 +52,7 @@ export class WorldGenerationPreview {
       this.renderer?.setInfo(this.info);
     }
     if (this.followRun) {
+      // Layer catalog order puts the newest Climate field last, so a run follows it.
       const displayed = layerRegistry.presentIn(update.rasters).at(-1);
       if (displayed) {
         usePreviewStore.getState().setBaseLayer(displayed);

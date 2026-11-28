@@ -36,15 +36,15 @@ Legenda: **[działa]** — używane w aplikacji, **[częściowo]** — fundament
   a wysepki pojawiają się tylko na płytkim szelfie przy brzegach.
 - **Klimat** — etap Climate liczy ciągłą temperaturę (strefy ciepła, wysokość,
   wybrzeże i noise), wilgotność (strefy manualne, prądy i cień opadowy) oraz
-  hydrologię: rzeki, jeziora i baseny. Podgląd i odczyt temperatury są dostępne;
-  warstwy wilgotności i hydrologii dochodzą w #629 i #630.
+  hydrologię: rzeki, jeziora i baseny. Podgląd i odczyt temperatury oraz
+  wilgotności są dostępne; warstwa hydrologii dochodzi w #630.
 - **Ustawienia** — formularze ogólne, World shape, Macro regions, BaseClimate,
   Geology i Heightmap; stan formularzy jest pamiętany, a spięcie zakładek
   z podglądem opcjonalne.
 - **Podgląd** — katalog warstw World shape, Macro regions, Heat zones, Moisture,
-  Ocean currents, Geology, Heightmap i Temperature; dostępne są też nakładki,
-  odczyt pod kursorem, zoom/pan, tryb pełnoekranowy, miarka i skala. Warstwy
-  rysują się progresywnie, w rozdzielczości ekranu.
+  Ocean currents, Geology, Heightmap, Temperature i Climate moisture; dostępne
+  są też nakładki, odczyt pod kursorem, zoom/pan, tryb pełnoekranowy, miarka
+  i skala. Warstwy rysują się progresywnie, w rozdzielczości ekranu.
 - **Statystyki** — czasy i metryki etapów oraz renderowania na osobnej stronie;
   dostępny jest eksport statystyk do JSON.
 
@@ -61,8 +61,8 @@ Etapy deklarują dane wejściowe i wyjściowe. Wykonanie respektuje te zależno�
 sama pozycja etapu na liście nie oznacza zależności od wszystkich etapów przed
 nim.
 
-1. **Climate** — podglądy wilgotności i hydrologii (#629, #630); generator
-   liczy już temperaturę, wilgotność oraz rzeki, jeziora i baseny.
+1. **Climate** — podgląd hydrologii (#630); generator liczy już temperaturę,
+   wilgotność oraz rzeki, jeziora i baseny, a podgląd wilgotności jest dostępny.
 2. **Formacje terenu** — klify, plaże, doliny i płaskowyże wynikające z nachyleń.
 3. **Biomy** — klasyfikacja z warunków środowiskowych, z wariantami gameplayowymi
    zależnymi od zagrożenia regionu.

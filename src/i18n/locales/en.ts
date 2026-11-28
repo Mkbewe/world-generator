@@ -310,6 +310,7 @@ const en = {
   'layers.heightmap': 'Heightmap',
   'layers.climate': 'Climate',
   'layers.temperature': 'Temperature',
+  'layers.climateMoisture': 'Climate moisture',
   'layers.view': '{{name}} view',
   'overlays.title': 'Overlays',
   'overlays.visibleOnOtherLayers': 'Visible on other layers',

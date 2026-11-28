@@ -144,7 +144,10 @@ describe('LayerNavigation', () => {
       available: true,
       selectedChild: 'temperature',
       selectedLayer: 'temperature',
-      children: [{ id: 'temperature', available: true }],
+      children: [
+        { id: 'temperature', available: true },
+        { id: 'climate-moisture', available: false },
+      ],
     });
   });
 

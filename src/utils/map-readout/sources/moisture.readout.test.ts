@@ -1,10 +1,15 @@
-import { moistureReadout } from './moisture.readout';
+import { climateMoistureReadout, moistureReadout } from './moisture.readout';
 import type { RasterReadoutInspection, ReadoutContext } from '../contracts';
 
 const context: ReadoutContext = { info: {}, options: {} };
 
-function inspection(value?: number): RasterReadoutInspection {
-  return { kind: 'raster', layerId: 'moisture', labelKey: 'layers.moisture', value };
+function inspection(value?: number, layerId = 'moisture'): RasterReadoutInspection {
+  return {
+    kind: 'raster',
+    layerId,
+    labelKey: layerId === 'moisture' ? 'layers.moisture' : 'layers.climateMoisture',
+    value,
+  };
 }
 
 describe('moistureReadout', () => {
@@ -16,5 +21,19 @@ describe('moistureReadout', () => {
 
   it('leaves an unavailable sample to the default item', () => {
     expect(moistureReadout.read(inspection(), context)).toBeUndefined();
+  });
+});
+
+describe('climateMoistureReadout', () => {
+  it('shows the final climate moisture as a percentage', () => {
+    expect(climateMoistureReadout.read(inspection(0.42, 'climate-moisture'), context)).toEqual([
+      { id: 'moisture', labelKey: 'readout.moisture', value: '42%' },
+    ]);
+  });
+
+  it('leaves an unavailable sample to the default item', () => {
+    expect(climateMoistureReadout.read(inspection(undefined, 'climate-moisture'), context)).toBe(
+      undefined
+    );
   });
 });

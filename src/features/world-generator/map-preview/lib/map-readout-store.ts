@@ -25,6 +25,11 @@ export class MapReadoutStore {
     this.update({ ...this.state, readout });
   }
 
+  /** Updates the sampled layer while keeping the pinned position. */
+  refresh(readout: InspectorReadout): void {
+    this.update({ ...this.state, readout });
+  }
+
   togglePinned(readout: InspectorReadout): void {
     this.update({ readout, pinned: !this.state.pinned });
   }

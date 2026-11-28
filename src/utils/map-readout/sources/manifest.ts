@@ -2,7 +2,7 @@ import { geologyReadout } from './geology.readout';
 import { heatZoneReadout } from './heat-zones.readout';
 import { heightmapReadout } from './heightmap.readout';
 import { macroRegionReadout } from './macro-region.readout';
-import { moistureReadout } from './moisture.readout';
+import { climateMoistureReadout, moistureReadout } from './moisture.readout';
 import { oceanCurrentReadout } from './ocean-currents.readout';
 import { temperatureReadout } from './temperature.readout';
 import { worldShapeReadout } from './world-shape.readout';
@@ -14,6 +14,7 @@ export const READOUT_DEFINITIONS = [
   heatZoneReadout,
   moistureReadout,
   temperatureReadout,
+  climateMoistureReadout,
   heightmapReadout,
   geologyReadout,
   oceanCurrentReadout,

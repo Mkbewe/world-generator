@@ -313,6 +313,7 @@ const pl = {
   'layers.heightmap': 'Mapa wysokości',
   'layers.climate': 'Klimat',
   'layers.temperature': 'Temperatura',
+  'layers.climateMoisture': 'Wilgotność klimatu',
   'layers.view': 'Widok: {{name}}',
   'overlays.title': 'Nakładki',
   'overlays.visibleOnOtherLayers': 'Widoczne na innych warstwach',

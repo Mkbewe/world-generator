@@ -11,6 +11,7 @@ describe('catalog-derived types', () => {
       | 'geology'
       | 'heightmap'
       | 'temperature'
+      | 'climate-moisture'
     >();
     expectTypeOf<MapRasters['worldMask']>().toEqualTypeOf<Uint8Array | undefined>();
     expectTypeOf<MapRasters['macroRegionIdMap']>().toEqualTypeOf<Uint8Array | undefined>();
@@ -20,5 +21,6 @@ describe('catalog-derived types', () => {
     expectTypeOf<MapRasters['oceanCurrentStrength']>().toEqualTypeOf<Float32Array | undefined>();
     expectTypeOf<MapRasters['heightmap']>().toEqualTypeOf<Float32Array | undefined>();
     expectTypeOf<MapRasters['temperatureMap']>().toEqualTypeOf<Float32Array | undefined>();
+    expectTypeOf<MapRasters['moistureMap']>().toEqualTypeOf<Float32Array | undefined>();
   });
 });

@@ -34,14 +34,16 @@ export function useMapReadout(
   );
 
   useEffect(() => {
-    if (store.isPinned()) {
+    const position = positionRef.current;
+    if (!position || !rendererRef.current?.currentSize) {
       return;
     }
-    const position = positionRef.current;
-    if (position && rendererRef.current?.currentSize) {
+    if (store.isPinned()) {
+      store.refresh(readoutAt(position));
+    } else {
       refreshReadout(position);
     }
-  }, [preview.displayedLayer, preview.overlays, refreshReadout, rendererRef, store]);
+  }, [preview.displayedLayer, preview.overlays, readoutAt, refreshReadout, rendererRef, store]);
 
   const trackReadout = useCallback(
     (event: { clientX: number; clientY: number }): void => {

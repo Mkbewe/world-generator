@@ -1,6 +1,13 @@
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FrameIcon, GlobeIcon, LayersIcon, SewingPinIcon, SunIcon } from '@radix-ui/react-icons';
+import {
+  FrameIcon,
+  GlobeIcon,
+  LayersIcon,
+  OpacityIcon,
+  SewingPinIcon,
+  SunIcon,
+} from '@radix-ui/react-icons';
 import { Tabs } from '@radix-ui/themes';
 
 import type { MapBaseLayerId, MapLayerNavigation } from '../../../../utils/map-renderer';
@@ -14,6 +21,7 @@ const LAYER_ICONS: Readonly<Partial<Record<MapBaseLayerId, ReactNode>>> = {
   'ocean-currents': <SunIcon />,
   'geology': <SewingPinIcon />,
   'temperature': <SunIcon />,
+  'climate-moisture': <OpacityIcon />,
 };
 
 interface LayerTabsProps {
