@@ -37,6 +37,22 @@ describe('LayerRegistry', () => {
     );
   });
 
+  it('keeps the climate moisture layer unavailable until its raster exists', () => {
+    expect(layerRegistry.presentIn({})).not.toContain('climate-moisture');
+    expect(layerRegistry.presentIn({ moistureMap: new Float32Array(1) })).toContain(
+      'climate-moisture'
+    );
+  });
+
+  it('presents climate moisture after temperature so a run can follow it', () => {
+    const ids = layerRegistry.presentIn({
+      temperatureMap: new Float32Array(1),
+      moistureMap: new Float32Array(1),
+    });
+
+    expect(ids.at(-1)).toBe('climate-moisture');
+  });
+
   it('rejects unknown, non-mask and cyclic clipping dependencies', () => {
     expect(() => new LayerRegistry([{ ...regions, clipTo: 'missing' }])).toThrow('Unknown layer');
     expect(() => new LayerRegistry([solid('plain'), { ...regions, clipTo: 'plain' }])).toThrow(

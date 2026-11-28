@@ -159,6 +159,18 @@ const CATALOG_ENTRIES = [
     group: { id: 'climate', labelKey: 'layers.climate' },
     palette: { kind: 'ramp', stops: TEMPERATURE_STOPS },
   },
+  {
+    id: 'climate-moisture',
+    labelKey: 'layers.climateMoisture',
+    kind: 'raster',
+    source: 'moistureMap',
+    dataType: 'float32',
+    clipTo: 'world-shape',
+    settingsForm: false,
+    readout: true,
+    group: { id: 'climate', labelKey: 'layers.climate' },
+    palette: { kind: 'ramp', stops: MOISTURE_STOPS },
+  },
 ] as const satisfies readonly BoundLayerSpec[];
 
 /**

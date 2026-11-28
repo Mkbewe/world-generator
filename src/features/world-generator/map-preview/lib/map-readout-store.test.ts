@@ -50,6 +50,25 @@ describe('MapReadoutStore', () => {
     expect(store.getSnapshot()).toEqual({ readout: undefined, pinned: false });
   });
 
+  it('refreshes the sampled layer while keeping the pinned position', () => {
+    const store = new MapReadoutStore();
+    store.setReadout(READOUT);
+    store.togglePinned(READOUT);
+    const refreshed: InspectorReadout = {
+      position: READOUT.position,
+      inspection: {
+        kind: 'raster',
+        layerId: 'climate-moisture',
+        labelKey: 'layers.climateMoisture',
+        value: 0.42,
+      },
+    };
+
+    store.refresh(refreshed);
+
+    expect(store.getSnapshot()).toEqual({ readout: refreshed, pinned: true });
+  });
+
   it('unpins without clearing the readout', () => {
     const store = new MapReadoutStore();
     store.setReadout(READOUT);

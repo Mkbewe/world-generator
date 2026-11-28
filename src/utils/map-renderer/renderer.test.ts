@@ -160,6 +160,7 @@ describe('MapRenderer', () => {
       'geology',
       'heightmap',
       'temperature',
+      'climate-moisture',
     ]);
   });
 
@@ -311,6 +312,7 @@ describe('MapRenderer', () => {
     expect(preview.state.displayedLayer).toBe('macro-region');
     expect(preview.state.layers.map(layer => layer.available)).toEqual([
       true,
+      false,
       false,
       false,
       false,
@@ -611,6 +613,24 @@ describe('MapRenderer', () => {
       layerId: 'macro-region',
       labelKey: 'layers.macroRegions',
       value: undefined,
+    });
+  });
+
+  it('inspects the climate moisture layer value', async () => {
+    const { preview } = setup();
+    vi.spyOn(MapLayer.prototype, 'prepare').mockResolvedValue();
+    preview.add('world-shape', new Uint8Array([1, 1, 1, 1]));
+    preview.add('climate-moisture', new Float32Array([0.25, 0.5, 0.75, 0]));
+    await vi.runAllTimersAsync();
+    await preview.ready;
+
+    preview.select('climate-moisture');
+
+    expect(preview.inspect(0, 0)).toEqual({
+      kind: 'raster',
+      layerId: 'climate-moisture',
+      labelKey: 'layers.climateMoisture',
+      value: 0.25,
     });
   });
 

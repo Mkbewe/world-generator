@@ -25,9 +25,9 @@ shows a warning; the requested physical world size is retained.
 ## Inspect the map
 
 Use the layer tabs to view **World Shape**, **Macro Regions**, **Heat Zones**,
-**Moisture**, **Ocean Currents**, **Geology**, **Heightmap**, or **Temperature**.
-Toggle available overlays in the sidebar; an overlay may be unavailable for some
-base layers.
+**Moisture**, **Ocean Currents**, **Geology**, **Heightmap**, **Temperature**, or
+**Climate Moisture**. Toggle available overlays in the sidebar; an overlay may be
+unavailable for some base layers.
 
 The cursor readout in the sidebar shows information for the map position under
 the pointer. Click or tap the map to pin the readout. Click or tap again to
@@ -57,7 +57,7 @@ refreshing the page clears them.
 ## Current scope
 
 The generator now derives continuous temperature and moisture, plus rivers,
-lakes and drainage basins. The preview still exposes heat zones, baseline
-moisture, ocean currents and temperature; moisture and hydrology preview layers
-are planned. Biomes, whole-world preset selection, map-layer export, and a
-Godot data package are not currently available.
+lakes and drainage basins. The preview exposes heat zones, baseline moisture,
+ocean currents, temperature and final Climate moisture; a hydrology preview
+layer is still planned. Biomes, whole-world preset selection, map-layer export,
+and a Godot data package are not currently available.

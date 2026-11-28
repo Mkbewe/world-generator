@@ -241,6 +241,37 @@ describe('CatalogLayer', () => {
     }
   });
 
+  it('renders the continuous climate moisture ramp', async () => {
+    const { images, restore } = mockCanvasContext();
+    const size = { width: 3, height: 1 };
+    const world = new CatalogLayer(
+      layerRegistry.raster('world-shape'),
+      size,
+      new Uint8Array([1, 1, 1])
+    );
+    const moisture = new CatalogLayer(
+      layerRegistry.raster('climate-moisture'),
+      size,
+      new Float32Array([0, 0.5, 1]),
+      world
+    );
+
+    try {
+      await moisture.prepare(new AbortController().signal, targetFor(3, 1));
+      const writePixel = compilePalette(layerRegistry.raster('climate-moisture').palette);
+      const expected = [0, 0.5, 1].flatMap(value => {
+        const pixels = new Uint8ClampedArray(4);
+        writePixel(pixels, 0, value);
+        return [...pixels];
+      });
+      expect(targetPixels(images)).toEqual(expected);
+    } finally {
+      world.dispose();
+      moisture.dispose();
+      restore();
+    }
+  });
+
   it('renders discrete catalog colors with cycling overflow', async () => {
     const { images, restore } = mockCanvasContext();
     const size = { width: 3, height: 1 };

@@ -47,6 +47,21 @@ describe('LAYER_CATALOG', () => {
     expect(RASTER_CATALOG.map(layer => layer.id)).toContain('temperature');
   });
 
+  it('registers the final climate moisture raster layer', () => {
+    const entry = LAYER_CATALOG.find(layer => layer.id === 'climate-moisture');
+
+    expect(entry).toMatchObject({
+      kind: 'raster',
+      source: 'moistureMap',
+      dataType: 'float32',
+      clipTo: 'world-shape',
+      settingsForm: false,
+      readout: true,
+      group: { id: 'climate', labelKey: 'layers.climate' },
+    });
+    expect(RASTER_CATALOG.map(layer => layer.id)).toContain('climate-moisture');
+  });
+
   it('sources every raster layer from a generator raster output', () => {
     const outputs = new Set<string>([...RASTER_OUTPUT_KEYS]);
 
